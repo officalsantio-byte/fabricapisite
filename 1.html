@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fabric API - Все о Fabric API</title>
+
+```
+<link rel="shortcut icon" href="images/fabricmc.png">
+
+<style>
+    body {
+        background: #0f1117;
+        color: #e6edf3;
+        font-family: "Segoe UI", sans-serif;
+        margin: 0;
+        padding: 40px;
+    }
+
+    .page {
+        max-width: 900px;
+        margin: 0 auto;
+    }
+
+    .page-step {
+        color: #58a6ff;
+        font-size: 18px;
+        font-weight: bold;
+    }
+
+    p {
+        line-height: 1.6;
+        margin: 10px 0;
+    }
+
+    .code {
+        background: #161b22;
+        border: 1px solid #30363d;
+        border-radius: 8px;
+        padding: 12px;
+        margin: 10px 0 20px;
+        font-family: "JetBrains Mono", monospace;
+        font-size: 14px;
+        white-space: pre-wrap;
+    }
+</style>
+```
+
+</head>
+
+<body>
+<div class="page">
+
+<span class="page-step">Все о Fabric API</span>
+
+<p>Чтобы получать разные значения и классы из Minecraft нужно написать:</p>
+<div class="code">MinecraftClient mc = MinecraftClient.getInstance();</div>
+
+<p>Чтобы получить игрока нужно написать:</p>
+<div class="code">PlayerEntity player = mc.player;</div>
+
+<p>Чтобы получить мир нужно написать:</p>
+<div class="code">World world = mc.world;</div>
+
+<p>Чтобы получить инвентарь игрока нужно написать:</p>
+<div class="code">PlayerInventory inventory = mc.player.getInventory();</div>
+
+<p>Чтобы получить предмет в руке нужно написать:</p>
+<div class="code">ItemStack item = mc.player.getMainHandStack();</div>
+
+<p>Чтобы получить блок нужно написать:</p>
+<div class="code">BlockState block = world.getBlockState(new BlockPos(x, y, z));</div>
+
+<p>Чтобы получить HP игрока нужно написать:</p>
+<div class="code">float health = mc.player.getHealth();</div>
+
+<p>Чтобы получить координаты нужно написать:</p>
+<div class="code">
+double x = mc.player.getX();
+double y = mc.player.getY();
+double z = mc.player.getZ();
+</div>
+
+<p>Чтобы получить yaw и pitch нужно написать:</p>
+<div class="code">
+float yaw = mc.player.getYaw();
+float pitch = mc.player.getPitch();
+</div>
+
+<p>Чтобы получить все Entity нужно написать:</p>
+<div class="code">List&lt;Entity&gt; entities = world.getEntities();</div>
+
+<p>Чтобы получить всех игроков нужно написать:</p>
+<div class="code">List&lt;PlayerEntity&gt; players = world.getPlayers();</div>
+
+<p>Чтобы получить игроков в радиусе 5 блоков нужно написать:</p>
+<div class="code">
+List&lt;PlayerEntity&gt; players = world.getPlayers().stream()
+.filter(p -> p.distanceTo(mc.player) <= 5)
+.toList();
+</div>
+
+<p>Чтобы проверить нажат ли пробел нужно написать:</p>
+<div class="code">boolean jump = mc.options.jumpKey.isPressed();</div>
+
+<p>Чтобы проверить shift нужно написать:</p>
+<div class="code">boolean sneak = mc.options.sneakKey.isPressed();</div>
+
+<p>Чтобы проверить ctrl нужно написать:</p>
+<div class="code">boolean sprint = mc.options.sprintKey.isPressed();</div>
+
+<p>Чтобы повернуться к координатам нужно написать:</p>
+<div class="code">
+Vec3d target = new Vec3d(x, y, z);
+Vec3d player = mc.player.getPos();
+
+Vec3d dir = target.subtract(player).normalize();
+
+float yaw = (float) Math.toDegrees(Math.atan2(dir.z, dir.x)) - 90;
+float pitch = (float) Math.toDegrees(Math.asin(dir.y));
+
+</div>
+
+<p>Чтобы проверить готова ли атака нужно написать:</p>
+<div class="code">boolean ready = mc.player.getAttackCooldownProgress(0) >= 1;</div>
+
+<p>Чтобы получить FPS нужно написать:</p>
+<div class="code">int fps = mc.getCurrentFps();</div>
+
+<p>Чтобы получить версию игры нужно написать:</p>
+<div class="code">String version = mc.getGameVersion();</div>
+
+<p>Чтобы атаковать игрока в радиусе 5 блоков нужно написать:</p>
+<div class="code">
+for (PlayerEntity target : mc.world.getPlayers()) {
+    if (target.distanceTo(mc.player) <= 5) {
+        mc.interactionManager.attackEntity(mc.player, target);
+        mc.player.swingHand(Hand.MAIN_HAND);
+    }
+}
+</div>
+<button onclick="window.location.href='index.html'" style="background-color: #58a6ff; color: #fff; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer;">Назад</button>
+
+</div>
+</body>
+</html>
